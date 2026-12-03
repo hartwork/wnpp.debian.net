@@ -7,6 +7,7 @@ from collections.abc import Callable
 from datetime import timedelta
 from enum import Enum
 from functools import wraps
+from http.client import IncompleteRead
 from urllib.error import URLError
 from xml.parsers.expat import ExpatError
 
@@ -68,7 +69,7 @@ def _wrap_exceptions(f):
     def wrapped(*args, **wargs):
         try:
             return f(*args, **wargs)
-        except (ExpatError, URLError) as e:
+        except (ExpatError, URLError, IncompleteRead) as e:
             raise DebbugsRequestError(e)
 
     return wrapped
